@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Solo Vinos — Teste de integração R2.5</title>
+<style>body{background:#f8f5f5;color:#2c2326;font:1rem system-ui;display:grid;place-items:center;min-height:90vh;margin:0;padding:1rem}main{box-sizing:border-box;width:min(100%,25rem);background:white;padding:1.5rem;border:1px solid #ded1d6;border-radius:.85rem}h1{color:#78243d}h2{font-size:1rem}#count{font-size:2.3rem;font-weight:bold;margin:0}dt{font-weight:bold;margin-top:.6rem}dd{margin:.1rem 0}</style>
+<main><h1>Solo Vinos</h1><h2>Leads qualificados</h2><p id="count" aria-live="polite">—</p><dl><dt>Última atualização</dt><dd id="last">—</dd><dt>Estado da conexão</dt><dd id="status" role="status">Aguardando o serviço de teste.</dd></dl><p><small>Experimento R2.5. Somente indicador fictício.</small></p></main>
+<script>
+'use strict';
+// Preencher apenas com a URL /exec da implantação da R2.5, após consentimento.
+const ENDPOINT = '';
+const ACCESS_MODE = 'authenticated'; // anonymous-test somente no experimento autorizado.
+const count = document.getElementById('count'), last = document.getElementById('last'), status = document.getElementById('status');
+const format = new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'medium'});
+let pending = false, seen = false;
+const valid = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(ENDPOINT);
+async function refresh(){
+  if(!valid || document.hidden || pending)return;
+  pending=true;
+  if(!seen)status.textContent='Consultando o serviço de teste…';
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    const url=new URL(ENDPOINT);url.searchParams.set('t',String(Date.now()));
+    const response=await fetch(url,{cache:'no-store',redirect:'follow',credentials:ACCESS_MODE==='anonymous-test'?'omit':'include',signal:controller.signal});
+    if(!response.ok)throw Error('HTTP');
+    const data=await response.json();
+    if(!data||Object.keys(data).length!==1||![0,1].includes(data.qualified))throw Error('Formato');
+    seen=true;count.textContent=String(data.qualified);last.textContent=format.format(new Date())+' (Brasília)';status.textContent='Conectado ao serviço de teste.';
+  }catch(_){status.textContent=seen?'Sem conexão. Mostrando o último valor confirmado.':'Sem conexão com o serviço de teste.';}
+  finally{clearTimeout(timeout);pending=false;}
+}
+if(valid){refresh();setInterval(refresh,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});}
+else{status.textContent='Não conectado: implantação do Apps Script aguarda autorização.';}
+</script>
+</html>
