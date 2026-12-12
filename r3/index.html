@@ -1,0 +1,189 @@
+<!doctype html><html lang="pt-BR" data-r3-mode="preview"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aU0WaRdngLbPK4DCQpCgf0/5LPtxX3dZR8ut92H+itI='; style-src 'sha256-Q23Tv/qo6WfhxUYylySTFowy7jthk5Dxkf0CqufvjZw='; base-uri 'none'; form-action 'none'; connect-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Solo Vinos | Painel comercial</title><style>:root{font:16px/1.46 system-ui,-apple-system,sans-serif;color:#221f21;background:#f8f7f6;--wine:#78243d;--line:#eae4e5;--muted:#696268}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid #986c7b;outline-offset:3px}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}.bar,.shell,footer{max-width:1150px;margin:auto;padding-inline:24px}.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;line-height:1.2}.brand small{display:block;color:var(--muted);margin-top:4px}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f1e4e9;color:var(--wine);font-weight:750}.range,.actions button,.close,.back{background:white;border:1px solid var(--line);border-radius:11px;padding:10px 14px}.range{font-size:.875rem;font-weight:650;white-space:nowrap}.range:after{content:'  ▾';color:var(--wine)}.shell{display:grid;grid-template-columns:minmax(280px,355px) minmax(0,1fr);gap:28px;margin-top:36px;align-items:start}.kicker{color:var(--wine);font-size:.72rem;letter-spacing:.11em;font-weight:750;margin:0 0 7px}.muted{color:var(--muted);margin:.5rem 0 1.1rem}h1,h2{font-weight:700;line-height:1.15;letter-spacing:-.028em;margin:0}h1{font-size:1.75rem}h2{font-size:2rem}nav{display:grid;gap:8px}.theme{display:grid;grid-template-columns:minmax(0,1fr) 18px;align-items:center;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:white}.theme strong,.theme small{display:block}.theme small{color:var(--muted);margin-top:3px}.theme[aria-current=true]{border-color:#e1c5cf;background:#fbf3f6}.arr{color:var(--wine);font-size:1.3rem;text-align:right}#detail{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;min-height:350px}#notice{border-radius:10px;padding:10px 12px;background:#f8f4f5;color:#632338;font-size:.85rem}#notice:empty{display:none}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#faf9f8;border:1px solid var(--line);padding:15px;border-radius:12px}.metric strong{display:block;font-size:1.65rem;letter-spacing:-.04em;color:var(--wine)}.metric span{font-size:.9rem}.back{display:none}footer{margin-top:32px;margin-bottom:26px;display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}dialog{width:min(92vw,490px);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 14px 55px #28182644}dialog::backdrop{background:#261f2780}dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}dialog h2{font-size:1.35rem}.close{padding:4px 12px;font-size:1.3rem}.shortcuts,.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.shortcuts button{text-align:left;border:1px solid var(--line);border-radius:10px;background:#faf8f8;padding:10px}.shortcuts small{display:block}.shortcuts button[aria-pressed=true]{background:#f4e6eb;border-color:#dcb7c4;color:var(--wine)}.fields label{min-width:0;font-size:.85rem}.fields input{display:block;width:100%;min-width:0;padding:7px;border:1px solid var(--line);border-radius:8px}.actions{display:flex;justify-content:flex-end;gap:10px}#apply{background:var(--wine);color:white;border-color:var(--wine)}#error{color:#922644;font-size:.85rem}
+@media(max-width:740px){.bar,.shell,footer{padding-inline:15px}.bar{min-height:68px}.shell{display:block;margin-top:22px}.shell:not(.open) #detail,.shell.open #list{display:none}#detail{padding:19px;min-height:0}.back{display:inline-block;margin-bottom:15px;border:0;padding:5px 0;color:var(--wine)}h2{font-size:1.65rem}.metric strong{font-size:1.45rem}}
+@media(max-width:355px){.brand small{display:none}.range{font-size:.77rem;padding:8px}.bar .brand{gap:7px}.metric{padding:9px}}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}.top-actions button{white-space:nowrap}
+#reportDialog pre{white-space:pre-wrap;font:inherit;background:#f4f2f2;padding:1rem;border-radius:.65rem}
+#shareReport:not([hidden]){display:inline-block;font-weight:650;color:#6d2033;padding:.65rem 0}
+@media(max-width:460px){.top-actions{gap:.35rem}.top-actions button{font-size:.75rem;padding:.5rem .6rem}}
+
+#cards.stack{display:block}.rank{margin-bottom:22px}.rank h3{font-size:1rem;margin:0 0 8px;color:var(--wine)}.rank-row{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;border-bottom:1px solid var(--line)}.rank-row strong{color:var(--wine)}.phrase{font-size:1.05rem;font-weight:650;margin:.2rem 0 18px}
+</style><script type="module">const initial={from:'2026-12-05',to:'2026-12-08'};
+const day=86400000;
+const toISO=d=>d.toISOString().slice(0,10);
+const utc=s=>new Date(s+'T00:00:00Z');
+const valid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(+utc(s))&&toISO(utc(s))===s;
+const isoToday=(now=new Date())=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);const x=Object.fromEntries(parts.map(p=>[p.type,p.value]));return x.year+'-'+x.month+'-'+x.day};
+const shift=(s,n)=>toISO(new Date(+utc(s)+n*day));
+function preset(key,today=isoToday()){
+ const d=utc(today), y=d.getUTCFullYear(),m=d.getUTCMonth();
+ if(key==='week'){const mondayOffset=(d.getUTCDay()+6)%7;return {from:shift(today,-mondayOffset-7),to:shift(today,-mondayOffset-1)}}
+ if(key==='month')return {from:toISO(new Date(Date.UTC(y,m-1,1))),to:toISO(new Date(Date.UTC(y,m,0)))};
+ if(key==='rolling')return {from:shift(today,-29),to:today};
+ return {...initial};
+}
+const display=s=>s.split('-').reverse().join('/');
+
+function lastClosed(today=isoToday()){
+ if(!valid(today))throw new RangeError('Data inválida');
+ const d=utc(today), y=d.getUTCFullYear(), m=d.getUTCMonth()-(d.getUTCDate()<10?1:0);
+ return {from:toISO(new Date(Date.UTC(y,m-1,10))),to:toISO(new Date(Date.UTC(y,m,9)))};
+}
+
+// Public preview has no data transport, fixture, login or stored credentials.
+const preview=document.documentElement.dataset.r3Mode==='preview';
+const bounds=p=>display(p.from)+' a '+display(p.to);
+const $=id=>document.getElementById(id);
+const topics=[
+ ['Acompanhamento de clientes','Conversas iniciadas, qualificações e ofertas.'],
+ ['Qualidade do atendimento','Tempo até a primeira resposta.'],
+ ['Anúncios que funcionam','Origens das conversas e anúncios.'],
+ ['Vendas','Pedidos, faturamento sem frete e garrafas.'],
+ ['O que mais procuram','Rótulos, perfis e preferências.'],
+ ['De onde vêm os clientes','Estados e cidades.'],
+ ['Por que alguns não compram','Motivos de perda, sem nomes.']
+];
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const num=new Intl.NumberFormat('pt-BR');
+let period={...initial},selected=0,key='custom',draftKey='custom',mode='loading',data=null,issue='',lastGoodAt=null,sequence=0,controller=null,timer=null,requestPending=false,expiry=null,denied=false;
+const captured=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'});
+function notice(s){$('notice').textContent=s;}
+function text(tag,s){const el=document.createElement(tag);el.textContent=s;return el;}
+function metric(label,value,cash=false){const el=text('div','');el.className='metric';el.append(text('strong',Number.isFinite(value)?(cash?money:num).format(value):'—'),text('span',label));return el;}
+
+function rank(groups){return Object.entries(groups).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));}
+function rankBlock(title,entries,emptyText){const wrap=text('div','');wrap.className='rank';
+ wrap.append(text('h3',title));
+ if(!entries.length){const p=text('p',emptyText);p.className='muted';wrap.append(p);return wrap;}
+ for(const [name,n] of entries){const row=text('div','');row.className='rank-row';
+  row.append(text('span',name),text('strong',typeof n==='string'?n:num.format(n)));wrap.append(row);}
+ return wrap;}
+function fmtMin(v){if(v===null||!Number.isFinite(v))return 'Indisponível';const m=Math.round(v);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');}
+function detail(){
+ $('detailTitle').textContent=topics[selected][0];$('detailDesc').textContent=topics[selected][1];
+ $('label').textContent='TEMA '+String(selected+1).padStart(2,'0')+' DE 07';
+ $('themes').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===selected?'true':'false'));
+ const c=$('cards');c.replaceChildren();c.classList.remove('stack');
+ if(preview){notice('Prévia da interface R3. A leitura privada não está conectada e nenhum número é exibido.');return;}
+ if(denied){notice('Acesso não autorizado. Nenhum número é exibido.');return;}
+ if(mode==='loading'){notice('Consultando a fonte privada…');return;}
+ const readLabel=lastGoodAt?' Última leitura bem-sucedida: '+captured.format(new Date(lastGoodAt))+' (Brasília).':'';
+ if(!data){notice(issue+' Nenhum número foi exibido.'+readLabel);return;}
+ const origin=data.kind==='simulated'?'Simulação local com dados fictícios.':'Leitura privada do Google Sheets.';
+ const prefix=(issue?'Falha de atualização: '+issue+' Exibindo a última leitura deste mesmo período; os números podem estar desatualizados. ':'')+origin+readLabel+' Cobertura informada: '+bounds(data.coverage)+'. ';
+ if(data.state==='unavailable'){notice(prefix+'Sem histórico no período solicitado.');return;}
+ notice(prefix+(data.state==='partial'?'Período parcial. Trecho efetivo: ':'Período exibido: ')+bounds(data.effective)+'.');
+ const x=data.totals,g=data.groups;
+ const append=(...nodes)=>c.append(...nodes);
+ const unavailable=s=>{const n=text('p',s);n.className='muted';return n;};
+ if(selected===0){append(metric('Conversas iniciadas',x.entries),metric('Leads qualificados',x.qualified),metric('Negociações com oferta',x.offers),metric('Vendas confirmadas no período',x.sales),metric('Negociações perdidas no período',x.losses),unavailable('Clientes novos e recorrentes: indisponível nesta cópia.'));return;}
+ if(selected===1){
+  c.classList.add('stack');
+  const band=(title,b)=>rankBlock(title,[
+   ['Conversas iniciadas',b.n],['Respostas com tempo válido',b.valid],
+   ['Respondidas em até 5 minutos',b.up5+' de '+b.valid],['Respondidas após 20 minutos',b.over20],
+   ['Tempo mediano até a 1ª resposta',fmtMin(b.median)],['Tempo médio até a 1ª resposta',fmtMin(b.mean)],
+   ['Sem 1ª resposta registrada',b.missing],['Horários inválidos',b.invalid]
+  ],'Sem conversas no período.');
+  append(band('Horário comercial (seg a sex, 9h até antes das 19h)',data.response.inside),
+   band('Fora do horário comercial',data.response.outside),band('Total do período',data.response.all));return;
+ }
+ if(selected===2){
+  c.classList.add('stack');const origins=rank(g.origens);
+  if(origins.length){const [top,n]=origins[0];const phrase=text('p',n+' de '+x.entries+' conversas vieram de: '+top+'.');phrase.className='phrase';append(phrase);}
+  append(rankBlock('Conversas por origem',origins,'Sem conversas registradas.'),
+   rankBlock('Qualificadas por origem',rank(g.qualificadasOrigem),'Nenhuma qualificada registrada.'),
+   rankBlock('Com oferta por origem',rank(g.ofertasOrigem),'Nenhuma oferta registrada.'),
+   unavailable('Ranking por anúncio individual: indisponível nesta cópia.'));return;
+ }
+ if(selected===3){append(metric('Vendas confirmadas',x.sales),metric('Faturamento sem frete',x.revenue,true),metric('Garrafas vendidas',x.bottles),metric('Valor médio por pedido',x.sales?x.revenue/x.sales:null,true));return;}
+ if(selected===4){
+  c.classList.add('stack');
+  append(rankBlock('Rótulos mais pedidos',rank(g.rotulos).slice(0,10),'Nenhum rótulo registrado no período.'),
+   rankBlock('Perfil e preferências mais citados',rank(g.preferencias).slice(0,10),'Nenhuma preferência registrada no período.'),
+   unavailable('Categorias não verificadas foram agrupadas, sem publicar texto livre.'));return;
+ }
+ if(selected===5){
+  c.classList.add('stack');
+  append(rankBlock('Conversas por estado cadastrado',rank(g.estados),'Sem conversas registradas.'),
+   rankBlock('Cidades registradas',rank(g.cidades),'Sem conversas registradas.'),
+   unavailable('Somente localização cadastrada; sem inferência por telefone. Categorias não verificadas foram agrupadas.'));return;
+ }
+ c.classList.add('stack');
+ append(metric('Negociações perdidas no período',x.losses),rankBlock('Motivos, sem nomes',rank(g.motivos),'Nenhuma perda registrada no período.'));
+}
+const fields=['entries','qualified','offers','noReply','sales','bottles','revenue','losses'];
+const groupFields=['origens','qualificadasOrigem','ofertasOrigem','rotulos','preferencias','estados','cidades','motivos'];
+const counts=['n','valid','missing','invalid','up5','over20'];
+const errText={CONFIG:'A fonte privada não está configurada.',READ:'Não foi possível ler a fonte privada.',HEADERS:'O formato das colunas da fonte mudou.',EMPTY:'A fonte está vazia.',GAP:'Há dias ausentes na cobertura declarada.',DUPLICATE:'Há uma data duplicada na série diária.',DAY:'Há uma data ou um total inválido na fonte.',CONFLICT:'Os totais da fonte e os detalhes não conferem.',RANGE:'O período solicitado é inválido.',LIMIT:'Muitas consultas; aguarde a próxima atualização.'};
+const integer=n=>Number.isSafeInteger(n)&&n>=0;
+const finite=n=>Number.isFinite(n)&&n>=0;
+const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+const eqKeys=(o,keys)=>object(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
+const same=(x,y)=>x?.from===y?.from&&x?.to===y?.to;
+const dateOk=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v));
+const rangeOk=x=>eqKeys(x,['from','to'])&&valid(x.from)&&valid(x.to)&&x.from<=x.to;
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+function accepts(x,p){
+ if(!object(x)||x.schema!==2||!['google','simulated'].includes(x.kind)||!dateOk(x.readAt)||!rangeOk(x.coverage)||!rangeOk(x.request)||!same(x.request,p))return false;
+ const eff={from:p.from>x.coverage.from?p.from:x.coverage.from,to:p.to<x.coverage.to?p.to:x.coverage.to};
+ const base=['schema','kind','readAt','coverage','state','request','effective'];
+ if(eff.to<eff.from)return eqKeys(x,base)&&x.state==='unavailable'&&x.effective===null;
+ if(!eqKeys(x,[...base,'totals','groups','response'])||x.state!==(same(eff,p)?'covered':'partial')||!rangeOk(x.effective)||!same(x.effective,eff))return false;
+ const t=x.totals,g=x.groups,b=x.response;
+ if(!eqKeys(t,fields)||!fields.every(k=>k==='revenue'?finite(t[k]):integer(t[k]))||['qualified','offers','noReply'].some(k=>t[k]>t.entries))return false;
+ if(!eqKeys(g,groupFields)||groupFields.some(k=>!object(g[k])||Object.entries(g[k]).some(([k,v])=>!k.trim()||k.length>75||!integer(v)||v===0)))return false;
+ if(sum(g.origens)!==t.entries||sum(g.qualificadasOrigem)!==t.qualified||sum(g.ofertasOrigem)!==t.offers||sum(g.estados)!==t.entries||sum(g.cidades)!==t.entries||sum(g.motivos)!==t.losses)return false;
+ if(!eqKeys(b,['all','inside','outside']))return false;
+ for(const a of [b.all,b.inside,b.outside])if(!eqKeys(a,[...counts,'median','mean'])||counts.some(k=>!integer(a[k]))||a.n!==a.valid+a.invalid+a.missing||a.up5+a.over20>a.valid||!(a.valid?(finite(a.mean)&&finite(a.median)):(a.mean===null&&a.median===null)))return false;
+ return b.all.n===t.entries&&b.all.missing===t.noReply&&counts.every(k=>b.all[k]===b.inside[k]+b.outside[k]);
+}
+function clearTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
+function clearExpiry(){if(expiry!==null){clearTimeout(expiry);expiry=null;}}
+function purge(){clearExpiry();data=null;lastGoodAt=null;}
+function plan(){clearTimer();if(!preview&&!denied&&!document.hidden)timer=setTimeout(refresh,POLL_MS);}
+function holdOnlyIfFresh(p){
+ if(!usableLastRead(data,p)){purge();return;}
+ clearExpiry();
+ expiry=setTimeout(()=>{purge();detail();},Math.max(0,Date.parse(data.readAt)+MAX_STALE_MS-Date.now()));
+}
+async function refresh({changed=false}={}){
+ clearTimer();
+ if(document.hidden || (requestPending&&!changed))return;
+ const p={...period};$('range').textContent=bounds(p);
+ if(preview||denied){detail();return;}
+ const i=++sequence;
+ controller?.abort();
+ controller=new AbortController();const flag=controller;requestPending=true;
+ if(!same(data?.request,p)){purge();issue='';mode='loading';}
+ detail();
+ purge();requestPending=false;detail();
+}
+function suspend(){
+ clearTimer();sequence++;controller?.abort();requestPending=false;purge();
+ issue='';mode='loading';detail();
+}
+document.addEventListener('visibilitychange',()=>document.hidden?suspend():refresh());
+window.addEventListener('pagehide',suspend);
+window.addEventListener('pageshow',event=>{if(event.persisted){denied=false;refresh();}});
+topics.forEach(([title,desc],i)=>{const b=text('button','');b.type='button';b.className='theme';const div=text('div',''),a=text('span','›');div.append(text('strong',title),text('small',desc));a.className='arr';a.setAttribute('aria-hidden','true');b.append(div,a);b.onclick=()=>{selected=i;$('shell').classList.add('open');detail();$('detailTitle').focus();};$('themes').append(b);});
+$('back').onclick=()=>{$('shell').classList.remove('open');$('themes').querySelectorAll('button')[selected]?.focus();};
+const put=p=>{$('start').value=p.from;$('end').value=p.to;};
+function showKey(){document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===draftKey?'true':'false'));}
+$('range').onclick=()=>{put(period);draftKey=key;showKey();$('error').textContent='';$('picker').showModal();};
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{draftKey=b.dataset.key;if(draftKey!=='custom')put(preset(draftKey));else $('start').focus();$('error').textContent='';showKey();});
+['start','end'].forEach(id=>$(id).oninput=()=>{draftKey='custom';showKey();$('error').textContent='';});
+$('picker').querySelector('form').onsubmit=e=>{if(!e.submitter){e.preventDefault();$('apply').click();}};
+$('apply').onclick=()=>{const from=$('start').value,to=$('end').value;if(!valid(from)||!valid(to)||from>to){$('error').textContent='Informe duas datas válidas, com a inicial antes da final.';return;}period={from,to};key=draftKey;$('picker').close();refresh({changed:true});};
+$('report').onclick=()=>{
+ $('closingDates').textContent=bounds(lastClosed());
+ $('reportStatus').textContent='Fechamento de comissão bloqueado nesta rodada. Nenhum relatório foi gerado.';
+ $('reportDialog').showModal();
+};
+refresh();
+</script></head><body>
+<header class="top"><div class="bar"><div class="brand"><span class="mark" aria-hidden="true">SV</span><div><strong>Solo Vinos</strong><small>Painel comercial</small></div></div><div class="top-actions"><button id="report" class="range" type="button" aria-haspopup="dialog">Gerar relatório</button><button id="range" class="range" type="button" aria-haspopup="dialog">Período</button></div></div></header>
+<main id="shell" class="shell"><aside id="list"><p class="kicker">RELATÓRIO DE VENDAS</p><h1>O que você quer ver?</h1><p class="muted">Escolha um tema para abrir os números.</p><nav id="themes" aria-label="Temas do relatório"></nav></aside><section id="detail" aria-labelledby="detailTitle"><button id="back" class="back" type="button">‹ Todos os temas</button><p class="kicker" id="label">VISÃO GERAL</p><h2 id="detailTitle" tabindex="-1"></h2><p id="detailDesc" class="muted"></p><p id="notice" role="status"></p><div id="cards"></div></section></main>
+<footer><span>Solo Vinos</span><span>R3 · Prévia sem conexão</span></footer>
+<dialog id="picker"><form method="dialog"><header><h2>Período do relatório</h2><button value="cancel" class="close" aria-label="Fechar">×</button></header><div class="shortcuts" id="presets"><button type="button" data-key="week">Última semana <small>segunda a domingo</small></button><button type="button" data-key="month">Último mês</button><button type="button" data-key="rolling">Últimos 30 dias</button><button type="button" data-key="custom">Personalizado</button></div><div class="fields"><label>De<input id="start" type="date" required></label><label>Até<input id="end" type="date" required></label></div><p id="error" role="alert"></p><div class="actions"><button value="cancel">Cancelar</button><button id="apply" type="button">Aplicar</button></div></form></dialog>
+<dialog id="reportDialog"><form method="dialog"><header><h2>Fechamento do mês</h2><button class="close" aria-label="Fechar">×</button></header><p id="closingDates"></p><p id="reportStatus" role="status"></p></form></dialog></body></html>
